@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sevgililer Günümüz 💖</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        overflow: hidden;
+        background: radial-gradient(circle at top, #ff5fa2, #6a5cff, #001);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    /* ⭐ Yıldızlar */
+    .stars, .hearts {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 0;
+    }
+
+    .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 4s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+    }
+
+    /* 💕 Kalpler */
+    .heart-float {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) scale(1);
+            opacity: 0;
+        }
+        10% { opacity: 1; }
+        100% {
+            transform: translateY(-110vh) scale(1.5);
+            opacity: 0;
+        }
+    }
+
+    /* 💌 Mesaj */
+    .message {
+        position: relative;
+        z-index: 2;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 800px;
+        box-shadow: 0 0 30px rgba(255, 105, 180, 0.6);
+        backdrop-filter: blur(10px);
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        color: #ffd6e9;
+    }
+
+    p {
+        font-size: 1.2rem;
+        line-height: 1.7;
+    }
+
+    .tap {
+        margin-top: 20px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body onclick="playMusic()">
+
+<div class="stars"></div>
+<div class="hearts"></div>
+
+<div class="message">
+    <h1>💖 Sevgililer Günümüz Kutlu Olsun 💖</h1>
+    <p>
+        Sevgilim canım her şeyim,<br><br>
+
+        Bize her gün sevgililer günü biliyorsun ki…  
+        Son zamanlarda sana karşı olan düşüncesizliklerimden ötürü özür dilerim.<br><br>
+
+        Hayatımın anlamısın, hayatımın neşesisin.  
+        İyi ki varsın sevgilim.  
+        Seni çok seviyorum, bol bol öcübük 💋💋<br><br>
+
+        Sevgililer günümüz kutlu olsunnn 💕
+    </p>
+    <div class="tap">💗 Ekrana dokun / tıkla 💗</div>
+</div>
+
+<!-- 🎶 Müzik -->
+<audio id="music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    // ⭐ Yıldızlar
+    const stars = document.querySelector(".stars");
+    for (let i = 0; i < 150; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        stars.appendChild(s);
+    }
+
+    // 💕 Kalpler
+    const hearts = document.querySelector(".hearts");
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart-float";
+        h.innerHTML = "💖";
+        h.style.left = Math.random() * 100 + "%";
+        h.style.fontSize = (Math.random() * 20 + 15) + "px";
+        h.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        hearts.appendChild(h);
+
+        setTimeout(() => h.remove(), 7000);
+    }, 300);
+
+    // 🎶 Müzik başlat
+    let started = false;
+    function playMusic() {
+        if (!started) {
+            document.getElementById("music").play();
+            started = true;
+        }
+    }
+</script>
+
+</body>
+</html>
